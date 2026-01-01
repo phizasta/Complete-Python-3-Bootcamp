@@ -1,24 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Faceless Studio (AI promo generator)
+
+This is a Next.js web app that helps you generate **faceless** product promo assets:
+
+- Script packs (hook, scenes, voiceover, on-screen text, captions, hashtags, CTA)
+- AI images for b-roll / product stills
+- “Video jobs” (currently **mock mode**; ready to connect to Runway/Pika/Luma/Replicate)
 
 ## Getting Started
 
-First, run the development server:
+### 1) Install & run
+
+From the repo root:
 
 ```bash
+cd web
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Home: `http://localhost:3000`
+- Studio: `http://localhost:3000/studio`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2) (Optional) Turn on real AI generation
+
+By default the app runs without keys:
+- **Copy**: mock JSON output
+- **Images**: mock SVG images
+
+To enable real generation:
+
+1. Copy `.env.example` to `.env.local`
+2. Set `OPENAI_API_KEY`
+
+### API routes
+
+- `POST /api/generate/copy` → faceless promo pack JSON
+- `POST /api/generate/image` → image data URLs
+- `POST /api/video-jobs` → create a job (**mock only**)
+- `GET /api/video-jobs/:id` → poll job (mock transitions queued → running → succeeded)
+
+### Notes / compliance
+
+- Disclose affiliate links if applicable.
+- Follow TikTok/Facebook/YouTube ad policies.
+- Avoid misleading claims or guarantees in generated content.
 
 ## Learn More
 
